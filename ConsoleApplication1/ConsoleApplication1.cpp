@@ -77,12 +77,69 @@ int main()
 		cout << endl;
 	}
 
+
+	int N;
+	cout << "Введіть N (мінімальна кількість сусідів): ";
+	cin >> N;
+
+	int** newField = new int* [rows];
+	for (int i = 0; i < rows; i++)
+	{
+		newField[i] = new int[cols];
+		for (int j = 0; j < cols; j++)
+		{
+			newField[i][j] = field[i][j];
+		}
+	}
+	int dx[] = { -1, -1, -1, 0, 0, 1, 1, 1 };
+	int dy[] = { -1, 0, 1, -1, 1, -1, 0, 1 };
+
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			int currentColor = field[i][j];
+			int targetColor = currentColor + 1;
+
+			int count = 0;
+
+			for (int k = 0; k < 8; k++)
+			{
+				int ni = i + dx[k];
+				int nj = j + dy[k];
+
+				if (ni >= 0 && ni < rows && nj >= 0 && nj < cols)
+				{
+					if (field[ni][nj] == targetColor)
+					{
+						count++;
+					}
+				}
+			}
+
+			if (count >= N)
+			{
+				newField[i][j] = targetColor;
+			}
+		}
+	}
+	cout << "Нове поле: " << endl;
+
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			cout << newField[i][j] << " ";
+		}
+		cout << endl;
+	}
 	for (int i = 0; i < rows; i++)
 	{
 		delete[] field[i];
+		delete[] newField[i];
 	}
 
 	delete[] field;
-
+	delete[] newField;
 }
 

@@ -5,6 +5,7 @@ using namespace std;
 
 int main()
 {
+//Мухін Денис КНТ-115
 	SetConsoleCP(1251);
 	SetConsoleOutputCP(1251);
 	srand(time(NULL));
@@ -76,7 +77,7 @@ int main()
 		}
 		cout << endl;
 	}
-
+	//Михайло Зінов'єв КНТ-115
 
 	int N;
 	cout << "Введіть N (мінімальна кількість сусідів): ";
